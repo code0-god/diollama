@@ -1,0 +1,455 @@
+/* The colour, type and rule values are the app's tokens (app/studio/ui/css/tokens.css, described
+   in app/studio/DESIGN.md section 1); keep the two in step. */
+
+:root {
+  /* Material sets 1rem to 20px at its default size, so 0.2rem is the app's 4px step. */
+  --dio-space-1: 0.2rem;
+  --dio-space-2: 0.4rem;
+  --dio-space-3: 0.6rem;
+  --dio-space-4: 0.8rem;
+  --dio-space-6: 1.2rem;
+  --dio-space-8: 1.6rem;
+  --dio-space-12: 2.4rem;
+  --dio-radius: 3px;
+  --dio-hairline: 1px;
+  --dio-bar: 2px;
+  --dio-control: 2.2rem;
+  --dio-motion: 120ms;
+  --dio-tick-step: 8px;
+  --dio-tick-run: 64px;
+  --dio-tick-size: 6px;
+  --dio-text-small: 0.7rem;
+  --dio-text-lede: 0.9rem;
+  --dio-text-title: 1.2rem;
+  --dio-video-ratio: 16 / 10;
+  --dio-font-serif: "New York", ui-serif, "Iowan Old Style", Georgia, serif;
+  --md-text-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI";
+  --md-code-font: ui-monospace, "SF Mono", Menlo, Consolas;
+}
+
+[data-md-color-scheme="default"] {
+  --dio-paper: #f5f3ee;
+  --dio-card: #fbfaf7;
+  --dio-sunken: #ebe7dd;
+  --dio-ink: #1f1d18;
+  --dio-ink-2: #5c574b;
+  --dio-ink-3: #6b6658;
+  --dio-border: #d9d4c8;
+  --dio-border-control: #8a8475;
+  --dio-rule: #1f1d18;
+  --dio-accent: #4a432f;
+  --dio-accent-ink: #f5f3ee;
+  --dio-accent-hover: color-mix(in srgb, #4a432f 88%, #1f1d18);
+  --dio-accent-wash: rgb(74 67 47 / 0.12);
+  --dio-wash-hover: rgb(31 29 24 / 0.05);
+  --dio-brand: #4a432f;
+  --dio-warning: #8a5a00;
+}
+
+[data-md-color-scheme="slate"] {
+  --dio-paper: #121315;
+  --dio-card: #17181b;
+  --dio-sunken: #202226;
+  --dio-ink: #e9eaec;
+  --dio-ink-2: #a2a4a9;
+  --dio-ink-3: #8a8d92;
+  --dio-border: #2a2c30;
+  --dio-border-control: #5d6066;
+  --dio-rule: #8a8d92;
+  --dio-accent: #e9eaec;
+  --dio-accent-ink: #121315;
+  --dio-accent-hover: color-mix(in srgb, #e9eaec 88%, #121315);
+  --dio-accent-wash: rgb(233 234 236 / 0.14);
+  --dio-wash-hover: rgb(255 255 255 / 0.06);
+  --dio-brand: #cbbd94;
+  --dio-warning: #e2b254;
+}
+
+[data-md-color-scheme="default"],
+[data-md-color-scheme="slate"] {
+  --md-default-bg-color: var(--dio-paper);
+  --md-default-fg-color: var(--dio-ink);
+  --md-default-fg-color--light: var(--dio-ink-2);
+  --md-default-fg-color--lighter: var(--dio-border-control);
+  --md-default-fg-color--lightest: var(--dio-border);
+  /* The chrome has no hue of its own: the header and the tabs are the page's surface. */
+  --md-primary-fg-color: var(--dio-paper);
+  --md-primary-fg-color--light: var(--dio-paper);
+  --md-primary-fg-color--dark: var(--dio-sunken);
+  --md-primary-bg-color: var(--dio-ink);
+  --md-primary-bg-color--light: var(--dio-ink-2);
+  --md-accent-fg-color: var(--dio-accent);
+  --md-accent-fg-color--transparent: var(--dio-accent-wash);
+  --md-accent-bg-color: var(--dio-accent-ink);
+  --md-typeset-color: var(--dio-ink);
+  --md-typeset-a-color: var(--dio-accent);
+  --md-code-fg-color: var(--dio-ink);
+  --md-code-bg-color: var(--dio-sunken);
+  --md-typeset-table-color: var(--dio-border);
+  --md-typeset-table-color--light: var(--dio-wash-hover);
+  --md-admonition-fg-color: var(--dio-ink);
+  --md-admonition-bg-color: var(--dio-card);
+  --md-footer-bg-color: var(--dio-paper);
+  --md-footer-bg-color--dark: var(--dio-paper);
+  --md-footer-fg-color: var(--dio-ink);
+  --md-footer-fg-color--light: var(--dio-ink-2);
+  --md-footer-fg-color--lighter: var(--dio-ink-3);
+}
+
+.md-header,
+.md-header--shadow {
+  border-bottom: var(--dio-hairline) solid var(--dio-border);
+  box-shadow: none;
+}
+
+.md-tabs {
+  border-bottom: var(--dio-hairline) solid var(--dio-border);
+}
+
+.md-tabs__item--active {
+  box-shadow: inset 0 calc(-1 * var(--dio-bar)) 0 var(--dio-accent);
+}
+
+.md-nav__item .md-nav__link--active {
+  font-weight: 600;
+}
+
+.md-footer {
+  border-top: var(--dio-hairline) solid var(--dio-border);
+}
+
+@media screen and (min-width: 60em) {
+  .md-search__form {
+    border-radius: var(--dio-radius);
+    background-color: var(--dio-sunken);
+  }
+
+  .md-search__form:hover {
+    background-color: var(--dio-border);
+  }
+}
+
+/* Material renders theme.logo as an image, which cannot take the scheme's colour. The image
+   keeps its box and the mark is painted over it through a mask. */
+.md-header__button.md-logo {
+  position: relative;
+}
+
+.md-header__button.md-logo img,
+.md-nav__title .md-nav__button.md-logo img {
+  visibility: hidden;
+}
+
+.md-header__button.md-logo::after,
+.md-nav__title .md-nav__button.md-logo::after {
+  content: "";
+  position: absolute;
+  inset: var(--dio-space-1);
+  background-color: var(--dio-brand);
+  -webkit-mask: url("../assets/logo.svg") center / contain no-repeat;
+  mask: url("../assets/logo.svg") center / contain no-repeat;
+}
+
+.md-nav__title .md-nav__button.md-logo::after {
+  inset: var(--dio-space-2);
+  -webkit-mask-position: left center;
+  mask-position: left center;
+}
+
+.md-typeset h1,
+.md-typeset h2 {
+  color: var(--dio-ink);
+  font-family: var(--dio-font-serif);
+  font-weight: 600;
+}
+
+.md-typeset h1 {
+  line-height: 1.25;
+}
+
+.md-typeset h2 {
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+
+.md-typeset h3 {
+  font-weight: 600;
+}
+
+/* In dark the accent is the ink itself, so the underline is what says a link is one. */
+.md-typeset a:not(.md-button):not(.headerlink) {
+  text-decoration: underline;
+  text-decoration-thickness: var(--dio-hairline);
+  text-underline-offset: 0.15em;
+}
+
+.md-typeset a:not(.md-button):not(.headerlink):hover,
+.md-typeset a:not(.md-button):not(.headerlink):focus-visible {
+  text-decoration-thickness: var(--dio-bar);
+}
+
+.md-typeset .md-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--dio-control);
+  padding: 0 var(--dio-space-6);
+  border: var(--dio-hairline) solid var(--dio-border-control);
+  border-radius: var(--dio-radius);
+  background-color: var(--dio-card);
+  color: var(--dio-ink);
+  font-weight: 600;
+  transition: background-color var(--dio-motion) ease-out, border-color var(--dio-motion) ease-out;
+}
+
+.md-typeset .md-button:hover,
+.md-typeset .md-button:focus {
+  border-color: var(--dio-border-control);
+  background-color: var(--dio-sunken);
+  color: var(--dio-ink);
+}
+
+.md-typeset .md-button--primary {
+  border-color: var(--dio-accent);
+  background-color: var(--dio-accent);
+  color: var(--dio-accent-ink);
+}
+
+.md-typeset .md-button--primary:hover,
+.md-typeset .md-button--primary:focus {
+  border-color: var(--dio-accent-hover);
+  background-color: var(--dio-accent-hover);
+  color: var(--dio-accent-ink);
+}
+
+.md-typeset .md-button:focus-visible {
+  outline: var(--dio-bar) solid var(--dio-accent);
+  outline-offset: var(--dio-bar);
+}
+
+/* Material's syntax colours need the lighter surface to stay above 4.5:1. */
+.md-typeset pre > code {
+  border: var(--dio-hairline) solid var(--dio-border);
+  border-radius: var(--dio-radius);
+  background-color: var(--dio-card);
+}
+
+.md-typeset table:not([class]) {
+  border-radius: var(--dio-radius);
+  font-size: var(--dio-text-small);
+}
+
+.md-typeset table:not([class]) code {
+  font-size: 0.9em;
+}
+
+.md-typeset .admonition.admonition,
+.md-typeset details.admonition {
+  border: var(--dio-hairline) solid var(--dio-border-control);
+  border-radius: var(--dio-radius);
+  box-shadow: none;
+  font-size: var(--dio-text-small);
+}
+
+.md-typeset .admonition > .admonition-title {
+  background-color: var(--dio-sunken);
+}
+
+.md-typeset .admonition > .admonition-title::before {
+  background-color: var(--dio-ink-2);
+}
+
+.md-typeset .admonition.warning {
+  border-color: var(--dio-warning);
+}
+
+.md-typeset .admonition.warning > .admonition-title {
+  background-color: color-mix(in srgb, var(--dio-warning) 12%, transparent);
+}
+
+.md-typeset .admonition.warning > .admonition-title::before {
+  background-color: var(--dio-warning);
+}
+
+.md-typeset .grid {
+  grid-gap: var(--dio-space-6);
+}
+
+.md-typeset .grid.cards > :is(ul, ol) > li,
+.md-typeset .grid > .card {
+  position: relative;
+  padding: var(--dio-space-3) 0 var(--dio-space-2);
+  border: 0;
+  border-top: var(--dio-hairline) solid var(--dio-rule);
+  border-radius: 0;
+}
+
+.md-typeset .grid.cards > :is(ul, ol) > li:hover,
+.md-typeset .grid.cards > :is(ul, ol) > li:focus-within,
+.md-typeset .grid > .card:hover,
+.md-typeset .grid > .card:focus-within {
+  border-color: var(--dio-rule);
+  box-shadow: none;
+}
+
+.md-typeset .grid.cards > :is(ul, ol) > li > p:first-child strong {
+  font-family: var(--dio-font-serif);
+  font-size: 1.1em;
+  font-weight: 600;
+}
+
+.md-typeset .grid.cards > :is(ul, ol) > li::before,
+.md-typeset .grid > .card::before,
+.dio-feature::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inline-size: var(--dio-tick-run);
+  block-size: var(--dio-tick-size);
+  background: repeating-linear-gradient(
+    90deg,
+    var(--dio-rule) 0 var(--dio-hairline),
+    transparent var(--dio-hairline) var(--dio-tick-step)
+  );
+  pointer-events: none;
+}
+
+.dio-home > h1 {
+  margin: 0 0 var(--dio-space-4);
+  font-size: clamp(1.7rem, 1.2rem + 1.6vw, 2.4rem);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.dio-home :is(h1, h2) .headerlink {
+  display: none;
+}
+
+.dio-nowrap {
+  white-space: nowrap;
+}
+
+.dio-home .dio-lede {
+  max-width: 42rem;
+  margin: 0 0 var(--dio-space-6);
+  font-size: var(--dio-text-lede);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.dio-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--dio-space-3) var(--dio-space-6);
+  margin: 0 0 var(--dio-space-8);
+}
+
+.dio-cta > p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--dio-space-3);
+  margin: 0;
+}
+
+.dio-cta > .dio-facts {
+  color: var(--dio-ink-2);
+  font-size: var(--dio-text-small);
+}
+
+.md-typeset .dio-video {
+  width: auto;
+  max-width: none;
+  margin: 0;
+  text-align: start;
+}
+
+/* The app's surface is the page's own colour, so a recording has no edge without the hairline. */
+.dio-video__frame {
+  overflow: hidden;
+  border: var(--dio-hairline) solid var(--dio-border);
+  border-radius: var(--dio-radius);
+  background-color: var(--dio-paper);
+}
+
+.md-typeset .dio-video__player {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--dio-video-ratio);
+  object-fit: contain;
+  object-position: center top;
+}
+
+.md-typeset .dio-video__player--dark,
+[data-md-color-scheme="slate"] .md-typeset .dio-video__player--light {
+  display: none;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .dio-video__player--dark {
+  display: block;
+}
+
+.md-typeset .dio-video figcaption {
+  max-width: 46rem;
+  margin: var(--dio-space-3) 0 0;
+  color: var(--dio-ink-2);
+  font-size: var(--dio-text-small);
+  font-style: normal;
+}
+
+/* What Studio shows, one row each: a sentence beside the screen it is about. */
+.dio-features {
+  display: grid;
+  gap: var(--dio-space-8);
+  margin: var(--dio-space-12) 0 0;
+}
+
+.dio-feature {
+  position: relative;
+  display: grid;
+  gap: var(--dio-space-4) var(--dio-space-12);
+  padding-top: var(--dio-space-4);
+  border-top: var(--dio-hairline) solid var(--dio-rule);
+}
+
+.md-typeset .dio-feature h2 {
+  margin: 0 0 var(--dio-space-3);
+  font-size: var(--dio-text-title);
+}
+
+.md-typeset .dio-feature__text p {
+  margin: 0;
+}
+
+@media screen and (min-width: 76.25em) {
+  .dio-feature {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    align-items: start;
+  }
+}
+
+.md-typeset .dio-routes {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: var(--dio-space-12) 0 0;
+}
+
+.md-typeset .dio-routes > ul > li > p:first-child a {
+  display: inline-block;
+  padding-block: var(--dio-space-2);
+}
+
+@media screen and (max-width: 59.984375em) {
+  .md-typeset .dio-routes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media screen and (max-width: 29.984375em) {
+  .md-typeset .dio-routes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
